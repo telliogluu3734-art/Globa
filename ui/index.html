@@ -196,7 +196,7 @@ function options(){screen(`<h1>${_('Seçenekler')}</h1><div class="opts"><button
    In a browser there is no shell, so none of this shows. */
 const shell=window.__TAURI__&&window.__TAURI__.core;let upd=null,updState='';
 /* The web page is always the newest copy, but shows the same section: checking it just answers "up to date". */
-const WEB_VERSION='1.3.0';
+const WEB_VERSION='1.3.1';
 /* On Android the newer APK is downloaded by the phone's browser and installed over this one. */
 let apkUrl='';
 const phone={invoke:cmd=>cmd==='install_update'?Promise.resolve(droid.open(apkUrl)):fetch('https://api.github.com/repos/telliogluu3734-art/Globa/releases/latest').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
