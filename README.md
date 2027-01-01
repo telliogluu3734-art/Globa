@@ -4,4 +4,4 @@ Dil öğrenme uygulaması (Windows).
 
 Kurulum: sağdaki **Releases** bölümünden `Globa-Kurulum.exe` dosyasını indirin.
 
-Yeni sürüm: `src/index.html` güncellenir, `package.json` içindeki `version` artırılır, `main` dalına gönderilir.
+Yeni sürüm: `ui/index.html` güncellenir, sürüm `src-tauri/tauri.conf.json` ve `src-tauri/Cargo.toml` içinde artırılır, `main` dalına gönderilir.

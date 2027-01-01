@@ -335,5 +335,7 @@ window.claude?.hot?.snapshot?.(()=>({}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&app.querySelector('.grid'))home()});
 P.onb?home():welcome();
 </script>
+<script>/* Windows app only: ask the shell to look for a newer release, in the app's language. */
+window.__TAURI__&&window.__TAURI__.core.invoke('check_update',{lang:JSON.parse(localStorage.getItem('lingo')||'{}').ui||'tr'}).catch(()=>{});</script>
 </body>
 </html>

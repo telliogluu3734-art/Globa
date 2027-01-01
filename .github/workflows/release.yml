@@ -2,7 +2,7 @@ name: Windows sürümü
 on:
   push:
     branches: [main]
-    paths: [package.json, package-lock.json, 'src/**', 'build/**', .github/workflows/release.yml]
+    paths: ['src-tauri/**', 'ui/**', package.json, package-lock.json, .github/workflows/release.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,16 +14,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
       - run: npm ci
-      - run: npx electron-builder --win --publish never
+      - run: npx tauri build
       - name: Yayınla
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          v="v$(node -p "require('./package.json').version")"
+          v="v$(node -p "require('./src-tauri/tauri.conf.json').version")"
+          cp src-tauri/target/release/bundle/nsis/*-setup.exe Globa-Kurulum.exe
           if gh release view "$v" >/dev/null 2>&1; then
-            echo "$v zaten var; yeni sürüm için package.json içindeki sürümü artırın."
+            echo "$v zaten var; yeni sürüm için sürüm numarasını artırın."
           else
-            gh release create "$v" dist/Globa-Kurulum.exe dist/Globa-Kurulum.exe.blockmap dist/latest.yml --title "Globa $v" --notes "Globa $v"
+            gh release create "$v" Globa-Kurulum.exe --title "Globa $v" --notes "Globa $v"
           fi
