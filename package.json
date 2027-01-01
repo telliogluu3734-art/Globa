@@ -1,0 +1,55 @@
+{
+  "name": "globa",
+  "productName": "Globa",
+  "version": "1.0.0",
+  "description": "Globa dil öğrenme uygulaması",
+  "author": "Globa",
+  "private": true,
+  "main": "src/main.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/telliogluu3734-art/globa.git"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "build": {
+    "appId": "com.globa.app",
+    "productName": "Globa",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "telliogluu3734-art",
+        "repo": "globa"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Globa",
+      "artifactName": "Globa-Kurulum.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  }
+}
