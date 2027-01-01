@@ -2,7 +2,7 @@ name: Windows sürümü
 on:
   push:
     branches: [main]
-    paths: ['src-tauri/**', 'ui/**', package.json, package-lock.json, .github/workflows/release.yml]
+    paths: ['src-tauri/**', 'ui/**', 'android/**', package.json, package-lock.json, .github/workflows/release.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,3 +29,35 @@ jobs:
           else
             gh release create "$v" Globa-Kurulum.exe --title "Globa $v" --notes "Globa $v"
           fi
+  android:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_KEY: ${{ secrets.ANDROID_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: APK oluştur
+        run: |
+          version="$(node -p "require('./src-tauri/tauri.conf.json').version")"
+          mkdir -p android/app/src/main/assets
+          cp ui/index.html android/app/src/main/assets/index.html
+          if [ -n "$ANDROID_KEY" ]; then echo "$ANDROID_KEY" | base64 -d > "$RUNNER_TEMP/globa.jks"; export KEYSTORE="$RUNNER_TEMP/globa.jks"; type=Release; else type=Debug; fi
+          (cd android && gradle --no-daemon -q "assemble$type" -PappVersion="$version" -PappCode="${{ github.run_number }}")
+          cp android/app/build/outputs/apk/*/*.apk Globa.apk
+          echo "VERSION=v$version" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Globa-apk
+          path: Globa.apk
+      - name: Sürüme ekle
+        if: env.ANDROID_KEY != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$VERSION" Globa.apk --clobber
