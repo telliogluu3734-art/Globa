@@ -79,5 +79,17 @@ public class MainActivity extends Activity {
         public String version() {
             return BuildVersion.name(MainActivity.this);
         }
+
+        @JavascriptInterface
+        public void setBarColor(String hex) {
+            runOnUiThread(() -> {
+                try {
+                    int c = Color.parseColor(hex);
+                    getWindow().setStatusBarColor(c);
+                    getWindow().setNavigationBarColor(c);
+                    web.setBackgroundColor(c);
+                } catch (Exception ignored) {}
+            });
+        }
     }
 }
