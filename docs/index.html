@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#161b3d">
 <title>Globa</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -125,7 +126,8 @@ const es=()=>P.lang==='es';
 /* Interface text is written in Turkish here; I18N holds the English and Spanish for each line. */
 const UILANGS={tr:'Türkçe',es:'Español',en:'English'};
 const THEMES={classic:'Klasik',dark:'Karanlık',sunset:'Günbatımı'};
-const applyTheme=()=>{document.documentElement.dataset.theme=P.theme};
+const THEME_BG={classic:'#161b3d',dark:'#111116',sunset:'#231324'};
+const applyTheme=()=>{document.documentElement.dataset.theme=P.theme;const bg=THEME_BG[P.theme]||'#161b3d';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=bg;try{droid&&droid.setBarColor&&droid.setBarColor(bg)}catch(e){}};
 const _=(s,...v)=>((P.ui==='tr'?s:I18N[s]?.[P.ui==='en'?0:1])||s).replace(/\{(\d)\}/g,(m,i)=>v[i]);
 /* Meanings are stored in Turkish; translations for the interface language are keyed by original and Turkish. */
 const table=()=>P.ui==='en'?MEAN:P.ui==='es'?MEANES:{};
@@ -238,7 +240,7 @@ function options(){screen(`<h1>${_('Seçenekler')}</h1><div class="opts"><button
    In a browser there is no shell, so none of this shows. */
 const shell=window.__TAURI__&&window.__TAURI__.core;let upd=null,updState='';
 /* The web page is always the newest copy, but shows the same section: checking it just answers "up to date". */
-const WEB_VERSION='1.4.0';
+const WEB_VERSION='1.4.1';
 /* On Android the newer APK is downloaded by the phone's browser and installed over this one. */
 let apkUrl='';
 const phone={invoke:cmd=>cmd==='install_update'?Promise.resolve(droid.open(apkUrl)):fetch('https://api.github.com/repos/telliogluu3734-art/Globa/releases/latest').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
